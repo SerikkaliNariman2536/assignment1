@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/SerikkaliNariman2536/assignment1/company"
 	"github.com/SerikkaliNariman2536/assignment1/library"
 	"github.com/SerikkaliNariman2536/assignment1/shapes"
 )
@@ -31,7 +32,11 @@ func main() {
 			catalog.RunMenu(input)
 		case "2":
 			shapes.PrintDemo()
-		case "3", "4":
+		case "3":
+			if err := company.PrintDemo(); err != nil {
+				fmt.Println("Error:", err)
+			}
+		case "4":
 			fmt.Println("This exercise is planned for the next session.")
 		case "0":
 			return
