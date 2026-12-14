@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/SerikkaliNariman2536/assignment1/bank"
 	"github.com/SerikkaliNariman2536/assignment1/company"
 	"github.com/SerikkaliNariman2536/assignment1/library"
 	"github.com/SerikkaliNariman2536/assignment1/shapes"
@@ -14,7 +15,10 @@ import (
 func main() {
 	input := bufio.NewScanner(os.Stdin)
 	catalog := library.NewLibrary()
-
+	account := &bank.BankAccount{
+		AccountNumber: "A001",
+		HolderName:    "Nariman",
+	}
 	for {
 		fmt.Println("\n=== Assignment 1: Go Basics ===")
 		fmt.Println("1. Library  2. Shapes  3. Company  4. Bank  0. Exit")
@@ -37,7 +41,7 @@ func main() {
 				fmt.Println("Error:", err)
 			}
 		case "4":
-			fmt.Println("This exercise is planned for the next session.")
+			account.RunMenu(input)
 		case "0":
 			return
 		default:
